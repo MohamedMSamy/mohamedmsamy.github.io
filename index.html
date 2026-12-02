@@ -311,6 +311,74 @@
       gap: 0.65rem
     }
 
+    .gp-link {
+      display: inline-block;
+      margin-top: 1.25rem
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      font-family: 'DM Mono', monospace;
+      color: #e8ff6b;
+      transition: opacity 0.5s
+    }
+
+    #loader.loader-hide {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .loader-logo {
+      font-size: 14px;
+      letter-spacing: 0.3em
+    }
+
+    .loader-bar {
+      width: min(260px, 60vw);
+      height: 2px;
+      background: rgba(232, 255, 107, 0.15);
+      overflow: hidden
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0;
+      background: #e8ff6b;
+      transition: width 0.3s
+    }
+
+    .loader-pct {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      opacity: 0.7
+    }
+
+    .loader-skip {
+      margin-top: 0.6rem;
+      background: none;
+      border: 1px solid rgba(232, 255, 107, 0.35);
+      color: #e8ff6b;
+      font: inherit;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      visibility: hidden
+    }
+
+    .loader-skip.show {
+      visibility: visible
+    }
+
     .fb-line {
       display: block;
       height: 1px;
@@ -867,6 +935,12 @@
 </head>
 
 <body>
+  <div id="loader" role="status" aria-live="polite">
+    <span class="loader-logo">MM_SAMY</span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <span class="loader-pct">LOADING 0%</span>
+    <button class="loader-skip" type="button">Enter now</button>
+  </div>
   <nav>
     <div class="container nav-inner">
       <span class="nav-logo">MM_SAMY</span>
@@ -874,6 +948,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
+        <a href="https://github.com/MohamedMSamy" target="_blank">GitHub</a>
         <a href="cv.pdf" target="_blank" class="nav-cv">CV</a>
       </div>
     </div>
@@ -882,11 +957,12 @@
   <div class="container">
     <div class="hero">
       <div>
-        <p class="hero-label">Mechatronics Engineer</p>
+        <p class="hero-label">Mechatronics Engineer · Robot Control</p>
         <h1>Mohamed<br>Mahmoud <span>Samy</span></h1>
-        <p class="hero-desc">Mechatronics engineer who builds the whole stack -- mechanical design, embedded
-          firmware, and the control loops that tie them together. Manipulators, autonomous vehicles, industrial
-          automation.</p>
+        <p class="hero-desc">Mechatronics engineer (Ain Shams, class of 2027) focused on robot control. I lead the
+          control work on a Siemens DISW-partnered graduation project: impedance control on a real Franka Research 3
+          and a MuJoCo digital twin fitted to the real arm. Before that: autonomous racing, mobile manipulators and
+          embedded firmware.</p>
         <div class="cta-row">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="#contact" class="btn btn-outline">Get in Touch</a>
@@ -894,11 +970,11 @@
         </div>
       </div>
       <div class="hero-right">
-        <div class="hero-stat"><span class="hero-stat-label">Projects Completed</span><span
-            class="hero-stat-num">10</span></div>
-        <div class="hero-stat"><span class="hero-stat-label">Internships &amp; Research</span><span
-            class="hero-stat-num">3</span></div>
-        <div class="hero-stat"><span class="hero-stat-label">Certifications</span><span class="hero-stat-num">11</span>
+        <div class="hero-stat"><span class="hero-stat-label">Real-robot control · Siemens DISW GP</span><span
+            class="hero-stat-num">FR3</span></div>
+        <div class="hero-stat"><span class="hero-stat-label">F1TENTH · IFAC World Congress, Busan</span><span
+            class="hero-stat-num">2026</span></div>
+        <div class="hero-stat"><span class="hero-stat-label">Omni-Challenge · 6/6 tasks, 0 penalties</span><span class="hero-stat-num">2nd</span>
         </div>
       </div>
     </div>
@@ -913,11 +989,69 @@
           <div class="featured-banner"><span class="fb-line short"></span>★&nbsp;Featured Project<span
               class="fb-line grow"></span></div>
           <div class="card-body">
-            <div class="card-meta"><span class="card-index">001</span><span class="card-badge">ASURT · Control
-                Subteam</span></div>
+            <div class="card-meta"><span class="card-index">001</span><span class="card-badge">Siemens DISW ·
+                Graduation Project · Control Lead</span></div>
+            <h3 class="card-title">Real-Robot Impedance Control &amp; Digital Twin — Franka Research 3</h3>
+            <p class="card-desc">Graduation project with Siemens Digital Industries Software: <em>Integrating Virtual
+              HIL Prototyping and Digital Twin Technologies for VLA-Driven Robotic Assembly</em>. A vision-language-action
+              model drives a Franka Research 3 for precision assembly, with a digital twin used to prototype and test
+              before running on the real arm.<br><br>I lead the control subteam: I integrated the CRISP Cartesian
+              impedance controller with libfranka on the real FR3, built a MuJoCo digital twin and fitted its physics
+              model to the real robot with the CSA Optimizer, calibrated friction and stiffness against real-robot
+              measurements, and made one controller stack that runs unchanged on the real robot, MuJoCo and Isaac Sim.
+              I also bridged VR teleoperation to the controller for demonstrations and dataset collection, and built
+              the telemetry tools for real-robot runs.<br><br><strong>Safety gate.</strong> Every command source (VR, scripts,
+              MoveIt2, the VLA) goes through one gate before it reaches the robot, and Franka only listens to the gated
+              <code>*_safe</code> topics. The gate drops or clamps targets outside the workspace, limits speed and
+              acceleration and brakes near the boundary, caps the impedance error at 5&nbsp;cm (at most 40&nbsp;N), and a
+              watchdog stops the arm at 70% of any joint position or velocity limit. Every parameter is range-checked at
+              launch, every scripted trajectory is checked point by point against the workspace, and every plan
+              (MoveIt2 included) is dry-run on a fake robot first. Only one publisher can command the arm at a time.
+              The whole gate adds under 1&nbsp;ms to the control loop.</p>
+            <div class="card-tags"><span class="tag">Franka FR3 / libfranka</span><span class="tag">Impedance
+                Control</span><span class="tag">CRISP</span><span class="tag">ROS 2 Jazzy / ros2_control</span><span
+                class="tag">MuJoCo</span><span class="tag">Isaac Sim</span><span class="tag">System
+                Identification</span><span class="tag">Docker</span><span class="tag">Safety Gate</span></div>
+            <a href="https://github.com/MohamedMSamy/ASU-FR3" target="_blank" class="btn btn-outline gp-link">Code on
+              GitHub: ASU-FR3 &#8599;</a>
+          </div>
+          <div class="card-media">
+            <div class="carousel">
+              <div class="carousel-track">
+                <video class="carousel-img active" src="Videos/FR3-Real-Robot-Live-RViz.mp4" poster="Images/FR3-Real-Robot.jpg" data-caption="Real FR3 under our controller, mirrored live in RViz" autoplay muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-VR-Teleoperation.mp4" data-caption="VR teleoperation of the real arm" autoplay muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-Pouch-Handover.mp4" data-caption="Pouch handover on the real FR3" autoplay muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-Grasp-Target-RViz.mp4" data-caption="Grasp target and orientation error in RViz" autoplay muted loop playsinline></video>
+                <button class="carousel-btn carousel-prev">&#8249;</button>
+                <button class="carousel-btn carousel-next">&#8250;</button>
+              </div>
+              <div class="carousel-dots"></div>
+              <div class="carousel-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group tabs: pick a group, then step through that group's projects one at a time below -->
+      <div class="group-tabs-wrap">
+        <p class="group-tabs-label">Category</p>
+        <div class="group-tabs">
+          <button class="group-tab active" data-group="robotics" type="button">Robotics &amp; Control</button>
+          <button class="group-tab" data-group="automation" type="button">Automation &amp; Industrial Systems</button>
+          <button class="group-tab" data-group="embedded" type="button">Embedded &amp; Electronics</button>
+        </div>
+      </div>
+
+      <!-- ROBOTICS & CONTROL spotlight -->
+      <div class="spotlight active" data-group-panel="robotics">
+        <div class="projects-grid">
+
+          <div class="project-card spotlight-project active">
+            <div class="card-body">
+            <div class="card-meta"><span class="card-index">002</span><span class="card-badge">ICRA 2026 (online) · IFAC 2026 Busan</span></div>
             <h3 class="card-title">F1TENTH Autonomous Race Car — ASURT RoboRacer</h3>
             <p class="card-desc">Team project building and racing a 1/10th-scale autonomous car for ASURT's F1TENTH
-              team, competing at the IFAC World Congress 2026 in Busan, South Korea. The stack (forked from ETH
+              team. We raced in the ICRA 2026 AutoDRIVE RoboRacer sim race (online) and on-site at the IFAC World Congress 2026 in Busan, South Korea. The stack (forked from ETH
               Zürich's ForzaETH Race Stack) runs on ROS 2 with dedicated packages for perception, planning, control,
               and state estimation — Cartographer for SLAM, a VESC motor controller interface, and trajectory
               optimization for the racing line, all developed and tested first in the AutoDRIVE simulator before
@@ -942,36 +1076,23 @@
                 <div class="carousel-caption"></div>
             </div>
           </div>
-        </div>
-      </div>
+          </div>
 
-      <!-- Group tabs: pick a group, then step through that group's projects one at a time below -->
-      <div class="group-tabs-wrap">
-        <p class="group-tabs-label">Category</p>
-        <div class="group-tabs">
-          <button class="group-tab active" data-group="robotics" type="button">Robotics &amp; Control</button>
-          <button class="group-tab" data-group="automation" type="button">Automation &amp; Industrial Systems</button>
-          <button class="group-tab" data-group="embedded" type="button">Embedded &amp; Electronics</button>
-        </div>
-      </div>
-
-      <!-- ROBOTICS & CONTROL spotlight -->
-      <div class="spotlight active" data-group-panel="robotics">
-        <div class="projects-grid">
-
-          <div class="project-card spotlight-project active">
+          <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">002</span><span class="card-badge">2nd Place · 6/6
+              <div class="card-meta"><span class="card-index">003</span><span class="card-badge">2nd Place · 6/6
                   Tasks · Zero Penalties</span></div>
               <h3 class="card-title">Modular Omni-Wheel Mobile Manipulator</h3>
-              <p class="card-desc">Built a fully integrated mobile manipulator for the Spring 2026 Mechatronics
+              <p class="card-desc">Team-built mobile manipulator for the Spring 2026 Mechatronics
                 Omni-Challenge at Ain Shams University, placing 2nd overall with a perfect task score 6 out of 6 tasks
-                completed, zero penalties.<br><br>The robot combines a holonomic omni-wheel base with a modular 5-DOF
+                completed, zero penalties.<br><br>The robot combines a holonomic omni-wheel base with a modular 4-DOF
                 arm and gripper, operating across two modes: manual wireless teleoperation for track navigation and a
                 fully autonomous pick-and-place phase using QR code detection for colour-coded cube sorting and delivery
                 to matching drop-off zones.<br><br>The system runs on three ESP32 controllers (base + arm + vision)
                 communicating over ESP-NOW, with the ESP32-CAM and quirc library handling QR decoding and a WebSocket
-                layer coordinating real-time inter-module state.</p>
+                layer coordinating real-time inter-module state.<br><br>My part: the whole arm module — mechanical
+                assembly, arm firmware, ESP32-CAM QR decoding, the ESP-NOW link between camera and arm, and the
+                autonomous pick-and-place logic.</p>
               <div class="card-tags"><span class="tag">ESP32 / ESP-NOW</span><span class="tag">QR Detection</span><span
                   class="tag">WebSocket</span><span class="tag">Autonomous Pick &amp; Place</span><span
                   class="tag">Omni-Wheel Drive</span><span class="tag">3-MCU Architecture</span><span
@@ -996,7 +1117,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">003</span><span class="card-badge">MCT344 · 2026</span>
+              <div class="card-meta"><span class="card-index">004</span><span class="card-badge">MCT344 · 2026</span>
               </div>
               <h3 class="card-title">5-DOF Robotic Arm — Computed-Torque Control</h3>
               <p class="card-desc">Designed and simulated a full computed-torque controller for a 5-DOF rigid-body
@@ -1025,7 +1146,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">004</span><span class="card-year">2024-2025</span></div>
+              <div class="card-meta"><span class="card-index">005</span><span class="card-year">2024-2025</span></div>
               <h3 class="card-title">Multi-Mode Object Transporting Robot</h3>
               <p class="card-desc">Mobile robot with three navigation modes: line following + obstacle avoidance,
                 gesture control via IMU, and Bluetooth smartphone control. Custom PCB, mechanical gripper, and modular
@@ -1060,7 +1181,7 @@
 
           <div class="project-card spotlight-project active">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">005</span><span class="card-badge">MCT312 · Fall
+              <div class="card-meta"><span class="card-index">006</span><span class="card-badge">MCT312 · Fall
                   2025</span></div>
               <h3 class="card-title">Bottles Production Line - Industrial Automation</h3>
               <p class="card-desc">Team project (6-person, MCT312 Industrial Automation). Built a fully automated bottle
@@ -1088,7 +1209,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">006</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">007</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Electropneumatic Pick-and-Place System</h3>
               <p class="card-desc">Built a 2-DOF automation cell simulating real industrial pick-and-place. Pneumatic
                 actuators handle motion; sensor feedback drives sequencing; Arduino manages actuation and safety logic.
@@ -1112,7 +1233,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">007</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">008</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Portable Electrical Control Panel</h3>
               <p class="card-desc">Wired a portable industrial panel to execute a pick-and-place sequence for a
                 simulated robotic arm. Full relay logic, E-stop, protection circuits, and wiring standards — contactors,
@@ -1148,7 +1269,7 @@
 
           <div class="project-card spotlight-project active">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">008</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">009</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Smart Laptop Cooling Pad</h3>
               <p class="card-desc">Designed a cooling pad with auto/manual fan control via Arduino + LM35 sensor,
                 Bluetooth app for real-time monitoring, PCB design with trace width calculations, and temperature
@@ -1171,7 +1292,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">009</span><span class="card-year">2025-2026</span></div>
+              <div class="card-meta"><span class="card-index">010</span><span class="card-year">2025-2026</span></div>
               <h3 class="card-title">Air-Powered Vehicle</h3>
               <p class="card-desc">Designed and manufactured a vehicle propelled solely by compressed air. Converted
                 stored pressure energy into kinetic energy using a pneumatic drill motor and sprocket-chain torque
@@ -1195,7 +1316,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">010</span><span class="card-year">2024-2025</span></div>
+              <div class="card-meta"><span class="card-index">011</span><span class="card-year">2024-2025</span></div>
               <h3 class="card-title">3-bit Arithmetic Logic Unit</h3>
               <p class="card-desc">Implemented a 3-bit ALU in hardware — addition, subtraction, multiplication, AND/OR,
                 complement, and increment. Built with full adders, gates, and multiplexers. Simulated in Proteus,
@@ -1247,13 +1368,16 @@
         <div class="skill-group">
           <p class="skill-group-title">Robotics &amp; Simulation</p>
           <ul class="skill-list">
+            <li>Impedance Control</li>
+            <li>Franka FR3 / libfranka</li>
+            <li>MuJoCo</li>
             <li>ROS2 / MoveIt2</li>
             <li>Isaac Sim / AutoDRIVE</li>
             <li>Simscape / Gazebo</li>
             <li>Trajectory Planning</li>
             <li>Jacobian IK</li>
             <li>MPC</li>
-            <li>PP</li>
+            <li>Pure Pursuit</li>
           </ul>
         </div>
         <div class="skill-group">
@@ -1307,18 +1431,21 @@
       <div class="contact-row">
         <div>
           <h3 class="contact-headline">Got a problem? <span>Let's fix it.</span></h3>
-          <p class="availability">Open to internships &amp; research collaborations — email or LinkedIn works.</p>
+          <p class="availability">Graduating 2027 and open to robotics and control roles, in Egypt or abroad. Email or LinkedIn works.</p>
         </div>
         <div>
           <div class="contact-links">
             <a href="mailto:mohamednessim15@gmail.com" class="contact-link">
               <div class="contact-link-icon">@</div>mohamednessim15@gmail.com
             </a>
-            <a href="tel:01501587081" class="contact-link">
+            <a href="tel:+201501587081" class="contact-link">
               <div class="contact-link-icon">T</div>+20 15 0158 7081
             </a>
             <a href="https://linkedin.com/in/mohamedmahmoudsamy" target="_blank" class="contact-link">
               <div class="contact-link-icon">in</div>linkedin.com/in/mohamedmahmoudsamy
+            </a>
+            <a href="https://github.com/MohamedMSamy" target="_blank" class="contact-link">
+              <div class="contact-link-icon">GH</div>github.com/MohamedMSamy
             </a>
             <a href="cv.pdf" target="_blank" class="contact-link">
               <div class="contact-link-icon">CV</div>Download CV (PDF)
@@ -1442,26 +1569,15 @@
       function preloadRemainingMedia() {
         var targets = Array.from(document.querySelectorAll('.carousel-img[data-src]'));
         var total = targets.length;
-        if (!total) return;
+        if (!total) { hideLoader(); return; }
         var loaded = 0;
-        var badge = document.createElement('div');
-        badge.className = 'preload-badge';
-        badge.textContent = 'Loading gallery… 0%';
-        document.body.appendChild(badge);
-
         function updateBadge() {
-          if (loaded >= total) {
-            badge.textContent = 'Gallery ready';
-            setTimeout(function () {
-              badge.classList.add('preload-badge-hide');
-              setTimeout(function () { badge.remove(); }, 500);
-            }, 900);
-            return;
-          }
-          badge.textContent = 'Loading gallery… ' + Math.round((loaded / total) * 100) + '%';
+          var pct = Math.round((loaded / total) * 100);
+          setLoader(pct);
+          if (loaded >= total) hideLoader();
         }
 
-        var CONCURRENCY = 2;
+        var CONCURRENCY = 3;
         var idx = 0;
         function next() {
           if (idx >= targets.length) return;
@@ -1487,7 +1603,27 @@
         for (var i = 0; i < CONCURRENCY; i++) next();
       }
 
-      setTimeout(preloadRemainingMedia, 400);
+      // Loading screen: stays up until every gallery image/video is in memory, so
+      // nothing is blank when you land. "Enter now" appears after 6s for slow connections.
+      var loaderEl = document.getElementById('loader');
+      var loaderFill = loaderEl.querySelector('.loader-fill');
+      var loaderPct = loaderEl.querySelector('.loader-pct');
+      var loaderSkip = loaderEl.querySelector('.loader-skip');
+      function setLoader(pct) {
+        loaderFill.style.width = pct + '%';
+        loaderPct.textContent = 'LOADING ' + pct + '%';
+      }
+      function hideLoader() {
+        if (loaderEl.classList.contains('loader-hide')) return;
+        setLoader(100);
+        setTimeout(function () {
+          loaderEl.classList.add('loader-hide');
+          setTimeout(function () { loaderEl.remove(); }, 600);
+        }, 250);
+      }
+      loaderSkip.addEventListener('click', hideLoader);
+      setTimeout(function () { loaderSkip.classList.add('show'); }, 6000);
+      preloadRemainingMedia();
     });
   </script>
 </body>
