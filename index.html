@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 
 <head>
   <meta charset="UTF-8">
@@ -314,6 +314,12 @@
     .gp-link {
       display: inline-block;
       margin-top: 1.25rem
+    }
+
+    html.is-loading, html.is-loading body {
+      overflow: hidden;
+      height: 100%;
+      touch-action: none
     }
 
     #loader {
@@ -1617,6 +1623,8 @@
         if (loaderEl.classList.contains('loader-hide')) return;
         setLoader(100);
         setTimeout(function () {
+          window.scrollTo(0, 0);
+          document.documentElement.classList.remove('is-loading');
           loaderEl.classList.add('loader-hide');
           setTimeout(function () { loaderEl.remove(); }, 600);
         }, 250);
