@@ -6,6 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Mahmoud Samy - Portfolio</title>
   <meta name="color-scheme" content="dark">
+  <meta name="description" content="Mechatronics engineer (Ain Shams '27) focused on robot control: impedance control on a real Franka FR3, digital twins, autonomous cars and mobile robots.">
+  <link rel="canonical" href="https://mohamedmsamy.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohamedmsamy.github.io/">
+  <meta property="og:title" content="Mohamed Mahmoud Samy - Robot Control Portfolio">
+  <meta property="og:description" content="Mechatronics engineer (Ain Shams '27) focused on robot control: impedance control on a real Franka FR3, digital twins, autonomous cars and mobile robots.">
+  <meta property="og:image" content="https://mohamedmsamy.github.io/Images/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Loaded as non-render-blocking: without this, a slow/stalled fonts.googleapis.com request can hold up
@@ -234,6 +245,7 @@
 
     section {
       padding: 3.5rem 0;
+      scroll-margin-top: 2rem;
       border-top: 1px solid var(--border)
     }
 
@@ -692,6 +704,48 @@
       border-bottom: none
     }
 
+    .exp-row {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.5rem 2rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border)
+    }
+
+    .exp-row:last-child {
+      border-bottom: 1px solid var(--border)
+    }
+
+    .exp-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-top: 0.3rem
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35
+    }
+
+    .exp-org {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--accent2);
+      margin-top: 0.25rem
+    }
+
+    .exp-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 0.6rem;
+      max-width: 44rem
+    }
+
     .contact-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -770,6 +824,10 @@
     @media(max-width:640px) {
       .container {
         padding: 0 1rem
+      }
+
+      .exp-row {
+        grid-template-columns: 1fr
       }
 
       .nav-links a:not(.nav-cv) {
@@ -952,6 +1010,7 @@
       <span class="nav-logo">MM_SAMY</span>
       <div class="nav-links">
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
         <a href="https://github.com/MohamedMSamy" target="_blank">GitHub</a>
@@ -978,8 +1037,8 @@
       <div class="hero-right">
         <div class="hero-stat"><span class="hero-stat-label">Real-robot control · Siemens DISW GP</span><span
             class="hero-stat-num">FR3</span></div>
-        <div class="hero-stat"><span class="hero-stat-label">F1TENTH · IFAC World Congress, Busan</span><span
-            class="hero-stat-num">2026</span></div>
+        <div class="hero-stat"><span class="hero-stat-label">Autonomous Robot Challenge · 18.61 s, 0 penalties</span><span
+            class="hero-stat-num">1st</span></div>
         <div class="hero-stat"><span class="hero-stat-label">Omni-Challenge · 6/6 tasks, 0 penalties</span><span class="hero-stat-num">2nd</span>
         </div>
       </div>
@@ -1024,10 +1083,10 @@
           <div class="card-media">
             <div class="carousel">
               <div class="carousel-track">
-                <video class="carousel-img active" src="Videos/FR3-Real-Robot-Live-RViz.mp4" poster="Images/FR3-Real-Robot.jpg" data-caption="Real FR3 under our controller, mirrored live in RViz" autoplay muted loop playsinline></video>
-                <video class="carousel-img" data-src="Videos/FR3-VR-Teleoperation.mp4" data-caption="VR teleoperation of the real arm" autoplay muted loop playsinline></video>
-                <video class="carousel-img" data-src="Videos/FR3-Pouch-Handover.mp4" data-caption="Pouch handover on the real FR3" autoplay muted loop playsinline></video>
-                <video class="carousel-img" data-src="Videos/FR3-Grasp-Target-RViz.mp4" data-caption="Grasp target and orientation error in RViz" autoplay muted loop playsinline></video>
+                <video class="carousel-img active" src="Videos/FR3-Real-Robot-Live-RViz.mp4" poster="Images/FR3-Real-Robot.jpg" data-caption="Real FR3 under our controller, mirrored live in RViz" muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-VR-Teleoperation.mp4" data-caption="VR teleoperation of the real arm" muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-Pouch-Handover.mp4" data-caption="Pouch handover on the real FR3" muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/FR3-Grasp-Target-RViz.mp4" data-caption="Grasp target and orientation error in RViz" muted loop playsinline></video>
                 <button class="carousel-btn carousel-prev">&#8249;</button>
                 <button class="carousel-btn carousel-next">&#8250;</button>
               </div>
@@ -1074,7 +1133,7 @@
             <div class="carousel">
               <div class="carousel-track">
                 <img class="carousel-img active" src="Images/ASURT-F1TENTH-Car.jpeg" alt="F1TENTH race car — full build">
-                <video class="carousel-img" data-src="Videos/ASURT-F1TENTH-Car.mp4" data-caption="Autonomous lap" autoplay muted loop playsinline></video>
+                <video class="carousel-img" data-src="Videos/ASURT-F1TENTH-Car.mp4" data-caption="Autonomous lap" muted loop playsinline></video>
                 <button class="carousel-btn carousel-prev">&#8249;</button>
                 <button class="carousel-btn carousel-next">&#8250;</button>
               </div>
@@ -1086,7 +1145,47 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">003</span><span class="card-badge">2nd Place · 6/6
+              <div class="card-meta"><span class="card-index">003</span><span class="card-badge">1st Place · 18.61 s ·
+                  Zero Penalties</span></div>
+              <h3 class="card-title">Autonomous Mobile Robot — Lane Keeping &amp; Obstacle Avoidance</h3>
+              <p class="card-desc">Team-built autonomous car for the MCT443 Autonomous Robot Challenge at Ain Shams
+                University, placing 1st overall with a combined time of 18.61 s, 4.71 s ahead of 2nd place, with zero
+                penalties.<br><br>The car drives a 10 m track on its own in two tasks: staying inside a 40 cm lane, then
+                doing it again with boxes in the way and changing lanes around them. It has front-wheel steering and
+                runs ROS 2 Humble in Docker on a Raspberry Pi 4, with a Pi Camera, an ultrasonic sensor, wheel encoders
+                and a gyro.<br><br>My part: the software — lane detection from a top-down view of the camera image, a
+                Stanley steering controller that compensates for camera delay, ultrasonic-triggered lane changes, encoder
+                and gyro fusion for odometry, a Markov particle filter for live localization, a Gazebo simulation of the
+                car and track, and a web panel to start runs, tune settings, record data and emergency-stop from a
+                phone.</p>
+              <div class="card-tags"><span class="tag">ROS 2 Humble</span><span class="tag">Python</span><span
+                  class="tag">OpenCV Lane Detection</span><span class="tag">Stanley Controller</span><span
+                  class="tag">Sensor Fusion</span><span class="tag">Particle Filter</span><span
+                  class="tag">Gazebo</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span></div>
+              <a href="https://github.com/Moaz-Elhawwary/MCT443s-AMR-Autonomous-Vehicle" target="_blank"
+                class="btn btn-outline gp-link">Code on GitHub &#8599;</a>
+            </div>
+            <div class="card-media">
+              <div class="carousel">
+                <div class="carousel-track">
+                  <img class="carousel-img active" src="Images/AMR-Car.jpg" data-caption="The car" alt="Autonomous mobile robot with front camera and ultrasonic sensor">
+                  <video class="carousel-img" data-src="Videos/AMR-Task2-ObstacleAvoidance.mp4" data-caption="Contest run, Task 2: obstacle avoidance" muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/AMR-Task1-LaneKeeping.mp4" data-caption="Contest run, Task 1: lane keeping" muted loop playsinline></video>
+                  <img class="carousel-img" data-src="Images/AMR-Leaderboard.jpg" data-caption="Final leaderboard (we are Team 5)" alt="Final leaderboard - Team 5 in 1st place with 18.61 s">
+                  <img class="carousel-img" data-src="Images/AMR-Team-Results.jpg" data-caption="The team with the car and the results" alt="Team with the car and the results screen">
+                  <img class="carousel-img" data-src="Images/AMR-Team.jpg" data-caption="Group photo with the car" alt="Group photo holding the car">
+                  <button class="carousel-btn carousel-prev">&#8249;</button>
+                  <button class="carousel-btn carousel-next">&#8250;</button>
+                </div>
+                <div class="carousel-dots"></div>
+                <div class="carousel-caption"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card spotlight-project">
+            <div class="card-body">
+              <div class="card-meta"><span class="card-index">004</span><span class="card-badge">2nd Place · 6/6
                   Tasks · Zero Penalties</span></div>
               <h3 class="card-title">Modular Omni-Wheel Mobile Manipulator</h3>
               <p class="card-desc">Team-built mobile manipulator for the Spring 2026 Mechatronics
@@ -1111,7 +1210,7 @@
                     alt="Omni-Wheel Mobile Manipulator - full build">
                   <img class="carousel-img" data-src="Images/Omni-WheelMobile2.png" alt="Modular arm and gripper close-up">
                   <img class="carousel-img" data-src="Images/Omni-WheelMobileResults.png" alt="Leaderboard - final competition results">
-                  <video class="carousel-img" data-src="Videos/OmniRobotRun.mp4" data-caption="Car in Action" autoplay muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/OmniRobotRun.mp4" data-caption="Car in Action" muted loop playsinline></video>
                   <button class="carousel-btn carousel-prev">&#8249;</button>
                   <button class="carousel-btn carousel-next">&#8250;</button>
                 </div>
@@ -1123,7 +1222,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">004</span><span class="card-badge">MCT344 · 2026</span>
+              <div class="card-meta"><span class="card-index">005</span><span class="card-badge">MCT344 · 2026</span>
               </div>
               <h3 class="card-title">5-DOF Robotic Arm — Computed-Torque Control</h3>
               <p class="card-desc">Designed and simulated a full computed-torque controller for a 5-DOF rigid-body
@@ -1138,9 +1237,9 @@
                 <div class="carousel-track">
                   <img class="carousel-img active" data-src="Images/Robotics1.png" alt="5-DOF Robotic Arm Model">
                   <img class="carousel-img" data-src="Images/Robotics2.png" alt="Control Architecture">
-                  <video class="carousel-img" data-src="Videos/RoboticsArmMoving.mp4" alt="Computed-Torque Motion" autoplay muted loop playsinline></video>
-                  <video class="carousel-img" data-src="Videos/PickAndPlace.mp4" alt="PID Motion" autoplay muted loop playsinline></video>
-                  <video class="carousel-img" data-src="Videos/GripperStandalone.mp4" alt="Simulated Gripper Motion" autoplay muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/RoboticsArmMoving.mp4" alt="Computed-Torque Motion" muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/PickAndPlace.mp4" alt="PID Motion" muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/GripperStandalone.mp4" alt="Simulated Gripper Motion" muted loop playsinline></video>
                   <button class="carousel-btn carousel-prev">&#8249;</button>
                   <button class="carousel-btn carousel-next">&#8250;</button>
                 </div>
@@ -1152,7 +1251,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">005</span><span class="card-year">2024-2025</span></div>
+              <div class="card-meta"><span class="card-index">006</span><span class="card-year">2024-2025</span></div>
               <h3 class="card-title">Multi-Mode Object Transporting Robot</h3>
               <p class="card-desc">Mobile robot with three navigation modes: line following + obstacle avoidance,
                 gesture control via IMU, and Bluetooth smartphone control. Custom PCB, mechanical gripper, and modular
@@ -1187,7 +1286,7 @@
 
           <div class="project-card spotlight-project active">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">006</span><span class="card-badge">MCT312 · Fall
+              <div class="card-meta"><span class="card-index">007</span><span class="card-badge">MCT312 · Fall
                   2025</span></div>
               <h3 class="card-title">Bottles Production Line - Industrial Automation</h3>
               <p class="card-desc">Team project (6-person, MCT312 Industrial Automation). Built a fully automated bottle
@@ -1203,7 +1302,7 @@
                 <div class="carousel-track">
                   <img class="carousel-img active" data-src="Images/PLC-Ladder.png" alt="Ladder Diagram Snippet">
                   <img class="carousel-img" data-src="Images/PLC-HMI.png" alt="HMI Screenview">
-                  <video class="carousel-img" data-src="Videos/Factory.mp4" alt="Factory Simulation" autoplay muted loop playsinline></video>
+                  <video class="carousel-img" data-src="Videos/Factory.mp4" alt="Factory Simulation" muted loop playsinline></video>
                   <button class="carousel-btn carousel-prev">&#8249;</button>
                   <button class="carousel-btn carousel-next">&#8250;</button>
                 </div>
@@ -1215,7 +1314,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">007</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">008</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Electropneumatic Pick-and-Place System</h3>
               <p class="card-desc">Built a 2-DOF automation cell simulating real industrial pick-and-place. Pneumatic
                 actuators handle motion; sensor feedback drives sequencing; Arduino manages actuation and safety logic.
@@ -1239,7 +1338,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">008</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">009</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Portable Electrical Control Panel</h3>
               <p class="card-desc">Wired a portable industrial panel to execute a pick-and-place sequence for a
                 simulated robotic arm. Full relay logic, E-stop, protection circuits, and wiring standards — contactors,
@@ -1275,7 +1374,7 @@
 
           <div class="project-card spotlight-project active">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">009</span><span class="card-year">2025</span></div>
+              <div class="card-meta"><span class="card-index">010</span><span class="card-year">2025</span></div>
               <h3 class="card-title">Smart Laptop Cooling Pad</h3>
               <p class="card-desc">Designed a cooling pad with auto/manual fan control via Arduino + LM35 sensor,
                 Bluetooth app for real-time monitoring, PCB design with trace width calculations, and temperature
@@ -1298,7 +1397,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">010</span><span class="card-year">2025-2026</span></div>
+              <div class="card-meta"><span class="card-index">011</span><span class="card-year">2025-2026</span></div>
               <h3 class="card-title">Air-Powered Vehicle</h3>
               <p class="card-desc">Designed and manufactured a vehicle propelled solely by compressed air. Converted
                 stored pressure energy into kinetic energy using a pneumatic drill motor and sprocket-chain torque
@@ -1322,7 +1421,7 @@
 
           <div class="project-card spotlight-project">
             <div class="card-body">
-              <div class="card-meta"><span class="card-index">011</span><span class="card-year">2024-2025</span></div>
+              <div class="card-meta"><span class="card-index">012</span><span class="card-year">2024-2025</span></div>
               <h3 class="card-title">3-bit Arithmetic Logic Unit</h3>
               <p class="card-desc">Implemented a 3-bit ALU in hardware — addition, subtraction, multiplication, AND/OR,
                 complement, and increment. Built with full adders, gates, and multiplexers. Simulated in Proteus,
@@ -1353,8 +1452,56 @@
 
     </section>
 
-    <section id="skills">
+    <section id="experience">
       <div class="section-header"><span class="section-num">02</span>
+        <h2 class="section-title">Experience &amp; Education</h2>
+      </div>
+      <div>
+        <div class="exp-row">
+          <span class="exp-date">Oct 2026 – Present</span>
+          <div>
+            <h3 class="exp-role">Control Subteam Member</h3>
+            <p class="exp-org">ASU ROAR · Rover &amp; Drone Team</p>
+            <p class="exp-desc">Control for the European Rover Challenge rover and drones. Currently comparing linear MPC, nonlinear MPC and MPPI for the rover's drive.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">Jul 2026 – Present</span>
+          <div>
+            <h3 class="exp-role">Control Subteam Lead, Graduation Project</h3>
+            <p class="exp-org">Ain Shams University · in partnership with Siemens Digital Industries Software</p>
+            <p class="exp-desc">Impedance control on a real Franka Research 3, a MuJoCo digital twin fitted to the real arm, and one controller stack for the real robot, MuJoCo and Isaac Sim.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">Sep 2025 – Sep 2026</span>
+          <div>
+            <h3 class="exp-role">Autonomous Control Engineer, F1TENTH</h3>
+            <p class="exp-org">ASU Racing Team (ASURT)</p>
+            <p class="exp-desc">Implemented and tuned Follow-the-Gap, Pure Pursuit and MPC on LiDAR perception in ROS 2, and integrated the VESC motor controller.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">Jan 2025 – Feb 2025</span>
+          <div>
+            <h3 class="exp-role">FPGA Design Intern</h3>
+            <p class="exp-org">Egyptian Space Agency (EgSA)</p>
+            <p class="exp-desc">VHDL design of state machines, hierarchical modules and arithmetic units, with RTL simulation, verification and timing analysis.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">Sep 2022 – Jul 2027</span>
+          <div>
+            <h3 class="exp-role">B.Sc. Mechatronics Engineering</h3>
+            <p class="exp-org">Ain Shams University, Faculty of Engineering · expected 2027</p>
+            <p class="exp-desc">Coursework includes Industrial Robotics, Design of Autonomous Systems, Machine Vision, Industrial Automation and Control Engineering.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-header"><span class="section-num">03</span>
         <h2 class="section-title">Skills</h2>
       </div>
       <div class="skills-grid">
@@ -1431,7 +1578,7 @@
     </section>
 
     <section id="contact">
-      <div class="section-header"><span class="section-num">03</span>
+      <div class="section-header"><span class="section-num">04</span>
         <h2 class="section-title">Contact</h2>
       </div>
       <div class="contact-row">
@@ -1476,10 +1623,25 @@
           el.src = el.dataset.src;
           delete el.dataset.src;
         }
-        if (el.tagName === 'VIDEO') {
-          var playPromise = el.play();
-          if (playPromise && playPromise.catch) playPromise.catch(function () {});
-        }
+      }
+
+      // Videos play only while they are at least half on screen. Leaving a slide,
+      // project or tab rewinds its video, so it starts from the beginning next time;
+      // scrolling past only pauses it.
+      function watchVideos() {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var video = entry.target;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+              var playPromise = video.play();
+              if (playPromise && playPromise.catch) playPromise.catch(function () {});
+            } else {
+              video.pause();
+              if (video.offsetParent === null && video.currentTime) video.currentTime = 0;
+            }
+          });
+        }, { threshold: [0, 0.5] });
+        document.querySelectorAll('video.carousel-img').forEach(function (v) { observer.observe(v); });
       }
 
       document.querySelectorAll('.carousel').forEach(function (carousel) {
@@ -1626,6 +1788,7 @@
           window.scrollTo(0, 0);
           document.documentElement.classList.remove('is-loading');
           loaderEl.classList.add('loader-hide');
+          watchVideos();
           setTimeout(function () { loaderEl.remove(); }, 600);
         }, 250);
       }
